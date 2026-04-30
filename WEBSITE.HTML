@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDFZambia - Constituency Development Fund Application Portal</title>
+    <style>
+        :root {
+            --green: #198a00;
+            --red: #de2010;
+            --black: #000000;
+            --orange: #ff8c00;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--green) 0%, var(--red) 50%, var(--orange) 100%);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            border-bottom: 5px solid var(--green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--green);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .logo-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .flag-colors {
+            height: 12px;
+            background: linear-gradient(to right, var(--green) 33%, var(--red) 33%, var(--red) 66%, var(--orange) 66%);
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--green);
+            color: var(--white);
+        }
+        
+        .hero {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 50px 40px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--green) 33%, var(--red) 33%, var(--red) 66%, var(--orange) 66%);
+        }
+        
+        .hero h1 {
+            color: var(--green);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #333;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--green);
+            color: var(--white);
+            padding: 14px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            background-color: var(--red);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .category {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--green);
+        }
+        
+        .category:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category i {
+            font-size: 3rem;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+        
+        .category h3 {
+            color: var(--green);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .category p {
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .application-form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--green);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .form-header h2 {
+            color: var(--green);
+            font-size: 2rem;
+        }
+        
+        .form-header p {
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(25, 138, 0, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .admin-login {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--green);
+        }
+        
+        .admin-login h2 {
+            color: var(--green);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        footer {
+            background-color: rgba(0, 0, 0, 0.85);
+            color: var(--white);
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 280px;
+            margin-bottom: 25px;
+        }
+        
+        .footer-section h3 {
+            color: var(--orange);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--green);
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info li i {
+            margin-right: 12px;
+            color: var(--green);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        .creator {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--black);
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .applications-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .applications-table th, .applications-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .applications-table th {
+            background-color: var(--green);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .applications-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .status-pending {
+            color: var(--orange);
+            font-weight: bold;
+        }
+        
+        .status-approved {
+            color: var(--green);
+            font-weight: bold;
+        }
+        
+        .status-rejected {
+            color: var(--red);
+            font-weight: bold;
+        }
+        
+        .admin-actions button {
+            padding: 8px 15px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .approve-btn {
+            background-color: var(--green);
+            color: white;
+        }
+        
+        .reject-btn {
+            background-color: var(--red);
+            color: white;
+        }
+        
+        .view-btn {
+            background-color: var(--orange);
+            color: white;
+        }
+        
+        .admin-actions button:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .application-details {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid var(--green);
+        }
+        
+        .application-details h3 {
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            width: 150px;
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        .application-image {
+            max-width: 200px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 8px 0;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">CDFZambia</div>
+            </div>
+            <div class="logo-subtitle">Constituency Development Fund - Zambia</div>
+            <div class="flag-colors"></div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('apply')">Apply for Funds</a></li>
+                    <li><a href="#" onclick="showSection('admin-login')">Admin Login</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <h1>Constituency Development Fund - Zambia</h1>
+                <p>Providing financial assistance to vulnerable groups including persons with disabilities, orphans, the elderly, students, and other vulnerable members of our society through constituency-based development initiatives.</p>
+                <a href="#" class="btn" onclick="showSection('apply')">Apply Now</a>
+            </div>
+
+            <div class="categories">
+                <div class="category">
+                    <i class="fas fa-wheelchair"></i>
+                    <h3>Persons with Disabilities</h3>
+                    <p>Financial support for individuals with disabilities to improve their quality of life and promote inclusion.</p>
+                </div>
+                <div class="category">
+                    <i class="fas fa-child"></i>
+                    <h3>Orphans</h3>
+                    <p>Assistance for orphans to ensure they have access to basic needs, education, and healthcare services.</p>
+                </div>
+                <div class="category">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Vulnerable Groups</h3>
+                    <p>Support for vulnerable individuals and families in our communities facing economic hardships.</p>
+                </div>
+                <div class="category">
+                    <i class="fas fa-user-clock"></i>
+                    <h3>Elderly</h3>
+                    <p>Financial aid for elderly citizens to help with medical expenses, food, and daily living needs.</p>
+                </div>
+                <div class="category">
+                    <i class="fas fa-school"></i>
+                    <h3>Schools</h3>
+                    <p>Funding for schools in underserved communities to improve educational facilities and resources.</p>
+                </div>
+                <div class="category">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Students</h3>
+                    <p>Scholarships and bursaries for students from disadvantaged backgrounds to pursue education.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Form Section -->
+        <section id="apply" class="section hidden">
+            <div class="application-form">
+                <div class="form-header">
+                    <h2>Apply for CDF Funds</h2>
+                    <p>Please fill out the form below with accurate information. All fields are required.</p>
+                </div>
+                
+                <form id="fundApplicationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="e.g. 0964959127" pattern="(096|097|076|077).{7}" title="Please enter a valid Zambian phone number (Airtel, MTN, or Zamtel)" required>
+                            <small>Must be a Zambian number (Airtel, MTN, or Zamtel)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nrc"><i class="fas fa-id-card"></i> National Registration Card (NRC) Number</label>
+                            <input type="text" id="nrc" class="form-control" placeholder="e.g. 123456/78/9" pattern="\d{6}\/\d{2}\/\d{1}" title="Please enter a valid NRC number in the format: 123456/78/9" required>
+                            <small>Format: 123456/78/9 (Zambian NRC only)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="constituency"><i class="fas fa-map-marker-alt"></i> Constituency</label>
+                            <select id="constituency" class="form-control" required>
+                                <option value="">Select Your Constituency</option>
+                                <option value="lusaka-central">Lusaka Central</option>
+                                <option value="mandevu">Mandevu</option>
+                                <option value="kabwata">Kabwata</option>
+                                <option value="matero">Matero</option>
+                                <option value="chawama">Chawama</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category"><i class="fas fa-list"></i> Category</label>
+                            <select id="category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="disability">Person with Disability</option>
+                                <option value="vulnerable">Vulnerable Individual</option>
+                                <option value="orphan">Orphan</option>
+                                <option value="elderly">Elderly Person</option>
+                                <option value="school">School</option>
+                                <option value="student">Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount"><i class="fas fa-money-bill-wave"></i> Requested Amount (ZMW)</label>
+                            <input type="number" id="amount" class="form-control" min="100" max="50000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="qualification"><i class="fas fa-file-alt"></i> Explain why you qualify for these funds</label>
+                        <textarea id="qualification" class="form-control" rows="5" placeholder="Please provide detailed information about your situation and why you need financial assistance..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="photo"><i class="fas fa-camera"></i> Upload Photo (Required for verification)</label>
+                            <input type="file" id="photo" class="form-control" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="documents"><i class="fas fa-file-upload"></i> Upload Supporting Documents</label>
+                            <input type="file" id="documents" class="form-control" multiple required>
+                            <small>You can upload multiple documents (NRC copy, medical reports, school documents, etc.)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signature"><i class="fas fa-signature"></i> Signature (Draw below)</label>
+                        <canvas id="signature" width="400" height="150" style="border: 1px solid #ddd; border-radius: 5px; cursor: crosshair;"></canvas>
+                        <button type="button" class="btn" style="margin-top: 10px; background-color: #666;" onclick="clearSignature()">Clear Signature</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Your application has been submitted successfully! We will review it and contact you soon.
+                        </div>
+                        <div class="error-message" id="errorMessage">
+                            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; padding: 16px; font-size: 1.2rem;">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Login Section -->
+        <section id="admin-login" class="section hidden">
+            <div class="admin-login">
+                <h2><i class="fas fa-lock"></i> Admin Login</h2>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminPassword">Admin Password</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin-dashboard" class="section hidden">
+            <div class="application-form">
+                <div class="form-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard - Application Review</h2>
+                    <p>Review and manage all CDF fund applications</p>
+                </div>
+                <div class="applications-list">
+                    <table class="applications-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>NRC</th>
+                                <th>Constituency</th>
+                                <th>Category</th>
+                                <th>Amount (ZMW)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <!-- Applications will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="applicationDetails" class="application-details hidden">
+                    <h3>Application Details</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Full Name:</div>
+                        <div class="detail-value" id="detailName"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Phone Number:</div>
+                        <div class="detail-value" id="detailPhone"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">NRC Number:</div>
+                        <div class="detail-value" id="detailNrc"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Constituency:</div>
+                        <div class="detail-value" id="detailConstituency"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Category:</div>
+                        <div class="detail-value" id="detailCategory"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Requested Amount:</div>
+                        <div class="detail-value" id="detailAmount"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Qualification Details:</div>
+                        <div class="detail-value" id="detailQualification"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Photo:</div>
+                        <div class="detail-value">
+                            <img id="detailPhoto" class="application-image" src="" alt="Applicant Photo">
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Signature:</div>
+                        <div class="detail-value">
+                            <img id="detailSignature" class="application-image" src="" alt="Applicant Signature">
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Application Date:</div>
+                        <div class="detail-value" id="detailDate"></div>
+                    </div>
+                    <button class="btn" onclick="hideApplicationDetails()">Close Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section hidden">
+            <div class="application-form">
+                <div class="form-header">
+                    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                    <p>If you have any questions or need assistance with your application, please contact us using the information below:</p>
+                </div>
+                
+                <div class="footer-content" style="background: none; padding: 0; margin-top: 20px;">
+                    <div class="footer-section">
+                        <h3>Contact Information</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-phone"></i> Phone: 0964959127</li>
+                            <li><i class="fas fa-envelope"></i> Email: minyoiemmanuel46@gmail.com</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Address: Lusaka, Zambia</li>
+                            <li><i class="fas fa-clock"></i> Office Hours: Mon-Fri, 8:00 AM - 5:00 PM</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Support</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-question-circle"></i> Application Assistance</li>
+                            <li><i class="fas fa-file-alt"></i> Document Requirements</li>
+                            <li><i class="fas fa-history"></i> Application Status Check</li>
+                            <li><i class="fas fa-comments"></i> General Inquiries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About CDFZambia</h3>
+                    <p>The Constituency Development Fund Zambia is committed to providing financial assistance to vulnerable members of our society through constituency-based initiatives to improve quality of life and promote development.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="contact-info">
+                        <li><a href="#" onclick="showSection('home')" style="color: white;"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#" onclick="showSection('apply')" style="color: white;"><i class="fas fa-edit"></i> Apply for Funds</a></li>
+                        <li><a href="#" onclick="showSection('contact')" style="color: white;"><i class="fas fa-phone"></i> Contact Us</a></li>
+                    </ul>
+                </div> 
+                <div class="footer-section">
+                    <h3>Contact Details</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> 0964959127</li>
+                        <li><i class="fas fa-envelope"></i> minyoiemmanuel46@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Lusaka, Zambia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CDFZambia - Constituency Development Fund. All rights reserved.</p>
+            </div>
+            <div class="creator">
+                This website was created and maintained by <span style="color: var(--black); font-weight: bold; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">EMMANUEL MINYOI</span>.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize the database in localStorage if it doesn't exist
+        function initializeDatabase() {
+            if (!localStorage.getItem('cdfApplications')) {
+                const sampleApplications = [
+                    {
+                        id: 1,
+                        name: "John Banda",
+                        phone: "0971234567",
+                        nrc: "123456/78/9",
+                        constituency: "lusaka-central",
+                        category: "disability",
+                        amount: 5000,
+                        qualification: "I have a physical disability that prevents me from working and need assistance with medical expenses.",
+                        photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5BcHBsaWNhbnQgUGhvdG88L3RleHQ+PC9zdmc+",
+                        signature: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0gNTAgNzUgUyA3MCA1NSAxMDAgODUgMTMwIDU1IDE2MCA4NSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIyMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkN1cnNpdmUiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkpvaG4gQmFuZGE8L3RleHQ+PC9zdmc+",
+                        status: "pending",
+                        date: "2023-10-15"
+                    },
+                    {
+                        id: 2,
+                        name: "Mary Phiri",
+                        phone: "0967654321",
+                        nrc: "987654/32/1",
+                        constituency: "mandevu",
+                        category: "orphan",
+                        amount: 3500,
+                        qualification: "I lost both parents and need support for my education and basic needs.",
+                        photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5BcHBsaWNhbnQgUGhvdG88L3RleHQ+PC9zdmc+",
+                        signature: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0gNTAgNzUgUyA3MCA1NSAxMDAgODUgMTMwIDU1IDE2MCA4NSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIyMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkN1cnNpdmUiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hcnkgUGhpcml8L3RleHQ+PC9zdmc+",
+                        status: "pending",
+                        date: "2023-10-18"
+                    },
+                    {
+                        id: 3,
+                        name: "David Mwale",
+                        phone: "0955551234",
+                        nrc: "555555/55/5",
+                        constituency: "kabwata",
+                        category: "elderly",
+                        amount: 4000,
+                        qualification: "I am 75 years old with no pension or family support. Need help with food and medication.",
+                        photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5BcHBsaWNhbnQgUGhvdG88L3RleHQ+PC9zdmc+",
+                        signature: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0gNTAgNzUgUyA3MCA1NSAxMDAgODUgMTMwIDU1IDE2MCA4NSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIyMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkN1cnNpdmUiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRhdmlkIE13YWxlPC90ZXh0Pjwvc3ZnPg==",
+                        status: "approved",
+                        date: "2023-10-10"
+                    }
+                ];
+                localStorage.setItem('cdfApplications', JSON.stringify(sampleApplications));
+            }
+        }
+
+        // Function to get all applications from the database
+        function getApplications() {
+            return JSON.parse(localStorage.getItem('cdfApplications')) || [];
+        }
+
+        // Function to save applications to the database
+        function saveApplications(applications) {
+            localStorage.setItem('cdfApplications', JSON.stringify(applications));
+        }
+
+        // Function to show/hide sections
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // If showing admin dashboard, populate the applications table
+            if (sectionId === 'admin-dashboard') {
+                populateApplicationsTable();
+            }
+        }
+
+        // Signature canvas functionality
+        const canvas = document.getElementById('signature');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        // Set canvas background to white
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Set drawing style
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'black';
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+
+        // Touch events for mobile devices
+        canvas.addEventListener('touchstart', handleTouchStart);
+        canvas.addEventListener('touchmove', handleTouchMove);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function startDrawing(e) {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const offsetX = touch.clientX - rect.left;
+            const offsetY = touch.clientY - rect.top;
+            
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function handleTouchMove(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const offsetX = touch.clientX - rect.left;
+            const offsetY = touch.clientY - rect.top;
+            
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function clearSignature() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'black';
+        }
+
+        // Form submission handlers
+        document.getElementById('fundApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate phone number (Zambian format)
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^(096|097|076|077)\d{7}$/;
+            if (!phoneRegex.test(phone)) {
+                showError("Please enter a valid Zambian phone number (Airtel, MTN, or Zamtel)");
+                return;
+            }
+            
+            // Validate NRC format
+            const nrc = document.getElementById('nrc').value;
+            const nrcRegex = /^\d{6}\/\d{2}\/\d{1}$/;
+            if (!nrcRegex.test(nrc)) {
+                showError("Please enter a valid NRC number in the format: 123456/78/9");
+                return;
+            }
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const constituency = document.getElementById('constituency').value;
+            const category = document.getElementById('category').value;
+            const amount = document.getElementById('amount').value;
+            const qualification = document.getElementById('qualification').value;
+            
+            // Create a new application object
+            const applications = getApplications();
+            const newApplication = {
+                id: applications.length > 0 ? Math.max(...applications.map(app => app.id)) + 1 : 1,
+                name: fullName,
+                phone: phone,
+                nrc: nrc,
+                constituency: constituency,
+                category: category,
+                amount: amount,
+                qualification: qualification,
+                photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2RkZCIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5BcHBsaWNhbnQgUGhvdG88L3RleHQ+PC9zdmc+",
+                signature: canvas.toDataURL(),
+                status: "pending",
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            // Save to database
+            applications.push(newApplication);
+            saveApplications(applications);
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            hideError();
+            
+            // Reset form after a delay
+            setTimeout(function() {
+                document.getElementById('fundApplicationForm').reset();
+                clearSignature();
+                successMessage.style.display = 'none';
+                showSection('home');
+            }, 3000);
+        });
+
+        // Show error message
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            errorText.textContent = message;
+            errorMessage.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Hide error message
+        function hideError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        // Admin login form handler
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === 'maswanax') {
+                showSection('admin-dashboard');
+            } else {
+                alert('Invalid password. Please try again.');
+            }
+        });
+
+        // Helper functions to format data
+        function formatConstituency(constituency) {
+            const constituencies = {
+                'lusaka-central': 'Lusaka Central',
+                'mandevu': 'Mandevu',
+                'kabwata': 'Kabwata',
+                'matero': 'Matero',
+                'chawama': 'Chawama',
+                'other': 'Other'
+            };
+            return constituencies[constituency] || constituency;
+        }
+
+        function formatCategory(category) {
+            const categories = {
+                'disability': 'Person with Disability',
+                'vulnerable': 'Vulnerable Individual',
+                'orphan': 'Orphan',
+                'elderly': 'Elderly Person',
+                'school': 'School',
+                'student': 'Student'
+            };
+            return categories[category] || category;
+        }
+
+        // Populate applications table in admin dashboard
+        function populateApplicationsTable() {
+            const applications = getApplications();
+            const tableBody = document.getElementById('applicationsTableBody');
+            tableBody.innerHTML = '';
+            
+            applications.forEach(app => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${app.name}</td>
+                    <td>${app.phone}</td>
+                    <td>${app.nrc}</td>
+                    <td>${formatConstituency(app.constituency)}</td>
+                    <td>${formatCategory(app.category)}</td>
+                    <td>ZMW ${app.amount}</td>
+                    <td class="status-${app.status}">${app.status.charAt(0).toUpperCase() + app.status.slice(1)}</td>
+                    <td class="admin-actions">
+                        <button class="view-btn" onclick="viewApplicationDetails(${app.id})">View</button>
+                        <button class="approve-btn" onclick="updateApplicationStatus(${app.id}, 'approved')">Approve</button>
+                        <button class="reject-btn" onclick="updateApplicationStatus(${app.id}, 'rejected')">Reject</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // View application details
+        function viewApplicationDetails(appId) {
+            const applications = getApplications();
+            const application = applications.find(app => app.id === appId);
+            
+            if (application) {
+                document.getElementById('detailName').textContent = application.name;
+                document.getElementById('detailPhone').textContent = application.phone;
+                document.getElementById('detailNrc').textContent = application.nrc;
+                document.getElementById('detailConstituency').textContent = formatConstituency(application.constituency);
+                document.getElementById('detailCategory').textContent = formatCategory(application.category);
+                document.getElementById('detailAmount').textContent = `ZMW ${application.amount}`;
+                document.getElementById('detailQualification').textContent = application.qualification;
+                document.getElementById('detailPhoto').src = application.photo;
+                document.getElementById('detailSignature').src = application.signature;
+                document.getElementById('detailDate').textContent = application.date;
+                
+                document.getElementById('applicationDetails').classList.remove('hidden');
+            }
+        }
+
+        // Hide application details
+        function hideApplicationDetails() {
+            document.getElementById('applicationDetails').classList.add('hidden');
+        }
+
+        // Function to update application status
+        function updateApplicationStatus(appId, status) {
+            const applications = getApplications();
+            const appIndex = applications.findIndex(app => app.id === appId);
+            
+            if (appIndex !== -1) {
+                applications[appIndex].status = status;
+                saveApplications(applications);
+                populateApplicationsTable();
+                alert(`Application ${status} successfully.`);
+            }
+        }
+
+        // Initialize the page with home section and database
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDatabase();
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
+
+
